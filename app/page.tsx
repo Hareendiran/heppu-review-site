@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Star, Check, ChevronRight } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import Image from 'next/image'
 
 const PRODUCTS = [
   { id: 'milk-a1', label: 'Milk (A1)', emoji: '🥛' },
@@ -139,8 +140,8 @@ export default function Page() {
         {step === 'welcome' && (
           <div className="animate-in fade-in duration-500">
             <div className="text-center mb-12">
-              <div className="w-20 h-20 mx-auto mb-6 bg-accent rounded-full flex items-center justify-center shadow-lg">
-                <span className="text-4xl">🥛</span>
+              <div className="w-20 h-20 mx-auto mb-6 bg-secondary rounded-full flex items-center justify-center shadow-lg overflow-hidden">
+                <Image src="/logo.jfif" alt="HEPPU logo" width={64} height={64} className="object-cover rounded-full" />
               </div>
               <h1 className="text-4xl font-bold text-foreground mb-4 text-balance">
                 We'd love to hear from you

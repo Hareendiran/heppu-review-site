@@ -1,3 +1,4 @@
+/* Update cute aesthetic theme to better match logo colors while keeping structure */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,39 +15,43 @@ body {
 
 @layer base {
   :root {
-    --background: 32 30% 95%;
-    --foreground: 25 18% 22%;
+    /* Softer neutral background and warm accent derived from logo */
+    --background: 30 25% 97%;
+    --foreground: 25 20% 20%;
     --card: 0 0% 100%;
-    --card-foreground: 25 18% 22%;
+    --card-foreground: 25 20% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 25 18% 22%;
-    --primary: 38 65% 58%;
+    --popover-foreground: 25 20% 20%;
+    /* Primary pulled slightly toward logo hues (warm brown/cream) */
+    --primary: 28 55% 45%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 32 28% 88%;
-    --secondary-foreground: 25 18% 22%;
-    --muted: 32 25% 91%;
+    /* Secondary: soft cream for cute vibe */
+    --secondary: 32 35% 90%;
+    --secondary-foreground: 25 20% 20%;
+    --muted: 32 25% 92%;
     --muted-foreground: 25 15% 48%;
-    --accent: 43 92% 63%;
+    /* Accent: gentle warm highlight */
+    --accent: 22 70% 55%;
     --accent-foreground: 25 18% 22%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 32 28% 89%;
     --input: 32 22% 93%;
-    --ring: 38 65% 58%;
-    --chart-1: 38 65% 58%;
+    --ring: 28 55% 45%;
+    --chart-1: 28 55% 45%;
     --chart-2: 25 45% 62%;
     --chart-3: 32 55% 68%;
-    --chart-4: 43 80% 65%;
-    --chart-5: 28 60% 60%;
+    --chart-4: 22 70% 55%;
+    --chart-5: 20 50% 50%;
     --radius: 1.5rem;
-    --sidebar-background: 32 30% 95%;
+    --sidebar-background: 30 25% 97%;
     --sidebar-foreground: 25 18% 22%;
-    --sidebar-primary: 38 65% 58%;
+    --sidebar-primary: 28 55% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 32 28% 88%;
+    --sidebar-accent: 32 35% 90%;
     --sidebar-accent-foreground: 25 18% 22%;
     --sidebar-border: 32 28% 89%;
-    --sidebar-ring: 38 65% 58%;
+    --sidebar-ring: 28 55% 45%;
   }
   .dark {
     --background: 0 0% 3.9%;

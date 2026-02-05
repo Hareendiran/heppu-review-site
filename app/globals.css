@@ -22,22 +22,22 @@ body {
     --card-foreground: 25 20% 20%;
     --popover: 0 0% 100%;
     --popover-foreground: 25 20% 20%;
-    /* Primary pulled slightly toward logo hues (warm brown/cream) */
-    --primary: 28 55% 45%;
+    /* Primary updated to match provided deep brown sample */
+    --primary: 8 40% 36%;
     --primary-foreground: 0 0% 100%;
     /* Secondary: soft cream for cute vibe */
     --secondary: 32 35% 90%;
     --secondary-foreground: 25 20% 20%;
     --muted: 32 25% 92%;
     --muted-foreground: 25 15% 48%;
-    /* Accent: gentle warm highlight */
-    --accent: 22 70% 55%;
+    /* Accent adjusted toward primary for cohesive brown styling */
+    --accent: 8 45% 40%;
     --accent-foreground: 25 18% 22%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 32 28% 89%;
     --input: 32 22% 93%;
-    --ring: 28 55% 45%;
+    --ring: 8 40% 36%;
     --chart-1: 28 55% 45%;
     --chart-2: 25 45% 62%;
     --chart-3: 32 55% 68%;

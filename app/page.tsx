@@ -9,12 +9,12 @@ const PRODUCTS = [
   { id: 'milk-a1', label: 'Milk (A1)', emoji: '🥛' },
   { id: 'milk-a2', label: 'Milk (A2)', emoji: '🥛' },
   { id: 'milk-buffalo', label: 'Buffalo Milk', emoji: '🐃' },
-  { id: 'curd', label: 'Curd', emoji: '🍲' },
-  { id: 'ghee', label: 'Ghee', emoji: '🫗' },
+  { id: 'curd', label: 'Curd', emoji: '🥣' },
+  { id: 'ghee', label: 'Ghee', emoji: '🧈' },
   { id: 'lassi', label: 'Lassi', emoji: '🥤' },
   { id: 'paneer', label: 'Paneer', emoji: '🧀' },
   { id: 'pb', label: 'Peanut Butter', emoji: '🥜' },
-  { id: 'sweets', label: 'Sweets', emoji: '🍰' },
+  { id: 'sweets', label: 'Sweets', emoji: '🍮' },
 ]
 
 type Step = 'welcome' | 'product' | 'rating' | 'feedback' | 'name' | 'thanks'
@@ -83,34 +83,28 @@ export default function Page() {
   }
 
   const handleSubmit = async () => {
-    if (formData.feedback.trim()) {
-      try {
-        const products = selectedProducts.map((p) => p.id)
-        const payload = {
-          products,
-          ratings,
-          review_text: formData.feedback || null,
-          name: formData.name || null,
-        }
-        const { data, error } = await supabase
-          .from('reviews')
-          .insert(payload)
-        if (error) {
-          // Log useful, enumerable fields since Error may appear as an empty object in some dev environments
-          console.error('Supabase insert error:', {
-            message: (error as any)?.message,
-            details: (error as any)?.details,
-            hint: (error as any)?.hint,
-            code: (error as any)?.code,
-          })
-          console.log('Insert payload sent to Supabase:', payload)
-        }
-      } catch (e) {
-        console.error('Submit handler error:', e)
-      } finally {
-        // Keep original user flow: always show thank-you after submit
-        goToStep('thanks')
+    try {
+      const products = selectedProducts.map((p) => p.id)
+      const payload = {
+        products,
+        ratings,
+        review_text: formData.feedback || null,
+        name: formData.name || null,
       }
+      const { data, error } = await supabase.from('reviews').insert(payload)
+      if (error) {
+        console.error('Supabase insert error:', {
+          message: (error as any)?.message,
+          details: (error as any)?.details,
+          hint: (error as any)?.hint,
+          code: (error as any)?.code,
+        })
+        console.log('Insert payload sent to Supabase:', payload)
+      }
+    } catch (e) {
+      console.error('Submit handler error:', e)
+    } finally {
+      goToStep('thanks')
     }
   }
 
@@ -138,29 +132,32 @@ export default function Page() {
       <div className="w-full max-w-md">
         {/* Step: Welcome */}
         {step === 'welcome' && (
-          <div className="animate-in fade-in duration-500">
-            <div className="text-center mb-12">
-              <div className="w-20 h-20 mx-auto mb-6 bg-secondary rounded-full flex items-center justify-center shadow-lg overflow-hidden">
-                <Image src="/logo.jfif" alt="HEPPU logo" width={64} height={64} className="object-cover rounded-full" />
+          <div className="animate-in fade-in duration-500 relative">
+            <video className="fixed inset-0 w-full h-full object-cover opacity-25 pointer-events-none z-0" src="/background2.mp4" autoPlay muted loop playsInline />
+            <div className="bg-card border-2 border-border rounded-3xl p-6 shadow-lg relative z-10">
+              <div className="text-center mb-12">
+                <div className="w-28 h-28 mx-auto mb-6 bg-secondary rounded-full flex items-center justify-center shadow-lg overflow-hidden">
+                  <Image src="/logo.jfif" alt="HEPPU logo" width={96} height={96} className="object-cover rounded-full" />
+                </div>
+                <h1 className="text-4xl font-bold text-foreground mb-4 text-balance">
+                  We'd love to hear from you
+                </h1>
+                <p className="text-muted-foreground">
+                  Your thoughts help us make HEPPU even better.
+                </p>
               </div>
-              <h1 className="text-4xl font-bold text-foreground mb-4 text-balance">
-                We'd love to hear from you
-              </h1>
-              <p className="text-muted-foreground text-lg text-balance">
-                Your thoughts help us make HEPPU even better. This won&apos;t take long!
+
+              <button
+                onClick={() => goToStep('product')}
+                className="w-full py-4 bg-primary text-primary-foreground font-bold rounded-full text-lg hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2"
+              >
+                Get started <ChevronRight size={24} />
+              </button>
+
+              <p className="text-center text-sm text-muted-foreground mt-8">
+                It takes less than a min...
               </p>
             </div>
-
-            <button
-              onClick={() => goToStep('product')}
-              className="w-full py-4 bg-primary text-primary-foreground font-bold rounded-full text-lg hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2"
-            >
-              Get started <ChevronRight size={24} />
-            </button>
-
-            <p className="text-center text-sm text-muted-foreground mt-8">
-              It takes less than 2 minutes 💫
-            </p>
           </div>
         )}
 
@@ -431,7 +428,7 @@ export default function Page() {
               </button>
 
               <p className="text-center text-sm text-muted-foreground mt-8">
-                Made with 💚 for HEPPU lovers everywhere
+                Made with 🤎 for HEPPU lovers everywhere
               </p>
             </div>
           </div>
